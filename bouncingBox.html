@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouncing Box</title>
+    <style>
+      vScreenMargin {
+        color: red;
+      }
+      sideScreenMargin {
+        color: red;
+      }
+      background {
+        color: rgb(81, 65, 226);
+      }
+      #canvas {
+        margin-top: 100px;
+        margin-bottom: 200px;
+        margin-right: 100px;
+        margin-left: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" height="900" width="1600"></canvas>
+  </body>
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  setInterval(moveBox, 16);
+  let ctx = canvas.getContext("2d");
+  let rightScreenMargin = 0;
+  let topScreenMargin = 10;
+  let leftScreenMargin = 1800;
+  let lowScreenMargin = 1100;
+  let xdirection = 10;
+  let ydirection = 10;
+  let x = 10;
+  let y = 10;
+  ctx.fillRect(x, y, 100, 100);
+  function moveBox() {
+    ctx.clearRect(x, y, 100, 100);
+    //position changes at a constant speed and direction until it hits the margin, direction of change
+    x = x + xdirection;
+    y = y + ydirection;
+    //direction reversed when hitting the margin
+    if (x === rightScreenMargin) {
+      xdirection = xdirection * 1;
+    }
+    if (y === topScreenMargin) {
+      ydirection = ydirection * 1;
+    }
+    if (x === leftScreenMargin) {
+      xdirection = xdirection * -1;
+    }
+    if (y === lowScreenMargin) {
+      ydirection = ydirection * -1;
+    }
+    ctx.fillRect(x, y, 100, 100);
+  }
+  // making the box go opposite in both BOTH vertical and horitonal direction makes it go where it came from
+</script>

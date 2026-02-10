@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -70,9 +70,9 @@
 
         // TODO 2 - Variable declarations
 
-
-
-
+        let positionX = 0;
+        var speed = 10;
+        let points = 0;
 
         /**
          * This Function will be called 20 times/second.
@@ -80,10 +80,14 @@
          * If the box drifts off the screen, turn it around!
          */
         function update() {
-
-        
-
-          
+          positionX = positionX + speed; // Adds 10 to variableName
+          moveBoxTo(positionX);
+          if (positionX >= boardWidth) {
+            speed = speed * -1;
+          }
+          if (positionX < 0) {
+            speed *= -1;
+          }
         }
 
         /**
@@ -94,14 +98,10 @@
          * - move the box to the left side of the screen.
          */
         function handleBoxClick() {
-
-
-
-
+          changeBoxText(points);
+          points = points + 3; // Adds 1 to variableName
+          speed = 3 * points + 10;
         }
-
-
-        
       })();
     </script>
   </body>

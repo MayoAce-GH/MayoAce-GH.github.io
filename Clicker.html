@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Arthur Morgan clicker game</title>
+  <style>
+    h1 {
+      text-align: center;
+      font-family: 'Brush Script MT', cursive;
+      background-color: white
+    }
+
+    body {
+      background-color: lightskyblue
+    }
+
+    img {
+      margin: auto;
+
+    }
+
+    h2 {
+      font-family: 'Brush Script MT', cursive;
+      background-color: white;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <img id="arthur" src="pictures/2026_01_16_0eu_Kleki.png">
+  <h1 id="score">Score:</h1>
+  <h2 id="upgrade1"> Upgrade 1</h2>
+</body>
+
+</html>
+
+<script>
+  document.getElementById("upgrade1").disabled = true;
+  document.getElementById("arthur").addEventListener("click", scoreGoUp)
+  document.getElementById("upgrade1").addEventListener("click", upgrade)
+  let score = 0
+  let increase = 1
+  //click <img> 
+  //display score on screen
+  function scoreGoUp() {
+    score = score + increase
+    document.getElementById("score").innerText = score
+    //enable the upgrade only after reaching the point cost
+    if (score >= 50) {
+      document.getElementById("upgrade1").disabled = false;
+    }
+  }
+    function upgrade() {
+    increase = 2 
+  }
+</script>
