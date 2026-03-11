@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouncing Box</title>
+    <style>
+      vScreenMargin {
+        color: red;
+      }
+      sideScreenMargin {
+        color: red;
+      }
+      background {
+        color: rgb(81, 65, 226);
+      }
+      #canvas {
+        margin-top: 100px;
+        margin-bottom: 200px;
+        margin-right: 100px;
+        margin-left: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" height="900" width="1600"></canvas>
+  </body>
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  setInterval(moveBox, 16);
+  let ctx = canvas.getContext("2d");
+  let x = 10;
+  let y = 10;
+  function moveBox() {
+    ctx.clearRect(x, y, 100, 100);
+    for (let i = 0; i < 10; i = i + 1) {
+      ctx.fillRect(x + i * 200, y + i * 100, 50, 50);
+      x = 20 + x;
+      y = 3 + y;
+    }
+  }
+</script>
