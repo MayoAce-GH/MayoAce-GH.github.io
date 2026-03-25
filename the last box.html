@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouncing Box</title>
+    <style>
+      vScreenMargin {
+        color: red;
+      }
+      sideScreenMargin {
+        color: red;
+      }
+      background {
+        color: rgb(221, 65, 226);
+      }
+      #canvas {
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" height="850" width="1900"></canvas>
+  </body>
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  setInterval(moveBox, 16);
+  let ctx = canvas.getContext("2d");
+  let rightScreenMargin = 0;
+  let topScreenMargin = 950;
+  let leftScreenMargin = 1850;
+  let lowScreenMargin = 0;
+  let xdirection = 10;
+  let ydirection = 10;
+  let speedx = [];
+  let speedy = [];
+  let posx = [];
+  let posy = [];
+  for (var i = 0; i < 10000000; i = i + 1) {
+    speedx.push(Math.random()*55+10);
+    speedy.push(Math.random()*55+10);
+    posx.push(Math.random()*100+100);
+    posy.push(Math.random()*100+100);
+  }
+  ctx.fillRect(posx[i], posy[i], 5, 5);
+  function moveBox() {
+    ctx.clearRect(0, 0, 2000, 20001);
+    for (var i = 0; i < 150000; i = i + 1) {
+      ctx.fillRect(posx[i], posy[i], 5, 5);
+      //position changes at a constant speed and direction until it hits the margin, direction of change
+      posx[i] = posx[i] + speedx[i];
+      posy[i] = posy[i] + speedy[i];
+      //direction reversed when hitting the margin
+      if (posx[i] > rightScreenMargin) {
+        speedx[i] = speedx[i] * -1;
+      }
+      if (posy[i] > topScreenMargin) {
+        speedy[i] = speedy[i] * -1;
+      }
+      if (posx[i] < leftScreenMargin) {
+        speedx[i] = speedx[i] * -1;
+      }
+      if (posy[i] < lowScreenMargin) {
+        speedy[i] = speedy[i] * -1;
+      }
+    }
+  }
+</script>

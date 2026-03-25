@@ -15,15 +15,12 @@
         color: rgb(81, 65, 226);
       }
       #canvas {
-        margin-top: 100px;
-        margin-bottom: 200px;
-        margin-right: 100px;
-        margin-left: 50px;
+        overflow: hidden;
       }
     </style>
   </head>
   <body>
-    <canvas id="canvas" height="900" width="1600"></canvas>
+    <canvas id="canvas" height="850" width="1900"></canvas>
   </body>
 </html>
 <script>
@@ -31,9 +28,9 @@
   setInterval(moveBox, 16);
   let ctx = canvas.getContext("2d");
   let rightScreenMargin = 0;
-  let topScreenMargin = 10;
-  let leftScreenMargin = 1800;
-  let lowScreenMargin = 1100;
+  let topScreenMargin = 900;
+  let leftScreenMargin = 1850;
+  let lowScreenMargin = 10;
   let xdirection = 10;
   let ydirection = 10;
   let x = 10;
@@ -46,10 +43,10 @@
     y = y + ydirection;
     //direction reversed when hitting the margin
     if (x === rightScreenMargin) {
-      xdirection = xdirection * 1;
+      xdirection = xdirection * -1;
     }
     if (y === topScreenMargin) {
-      ydirection = ydirection * 1;
+      ydirection = ydirection * -1;
     }
     if (x === leftScreenMargin) {
       xdirection = xdirection * -1;
